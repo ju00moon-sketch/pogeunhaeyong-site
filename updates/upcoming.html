@@ -9,8 +9,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
 <link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="../updates.css">
-<title>출시 예정 공개 도구와 숙제표 분리, 안내 페이지 — 포근해용 업데이트 노트</title>
-<meta name="description" content="포근해용 출시 예정 업데이트 노트 — 도구 비회원 공개 전환, 개인 숙제표 소유 인증 분리, 숙제 저장 보호와 원정대 조회 누락 시 저장된 숙제 보존, 정적 안내 페이지.">
+<title>출시 예정 개인 숙제표 분리와 저장 보완, 안내 페이지 — 포근해용 업데이트 노트</title>
+<meta name="description" content="포근해용 출시 예정 업데이트 노트 — 개인 숙제표 소유 인증 분리, 숙제 저장 보호와 원정대 조회 누락 시 저장된 숙제 보존, 정적 안내 페이지.">
 <link rel="stylesheet" href="../theme.css">
 <link rel="stylesheet" href="../renewal.css">
 <script src="../renewal.js" defer></script>
@@ -27,7 +27,7 @@
       <a class="back" href="../updates.html">전체 노트 보기 →</a>
     </div>
     <h1>업데이트 <span class="accent">노트</span></h1>
-    <p class="lead">출시 예정 · 공개 도구와 숙제표 분리, 안내 페이지</p>
+    <p class="lead">출시 예정 · 개인 숙제표 분리와 저장 보완, 안내 페이지</p>
   </div>
 </section>
 
@@ -35,13 +35,12 @@
 
   <article class="release" id="upcoming">
     <div class="release-head">
-      <h2><span class="ver">출시 예정</span> 공개 도구와 숙제표 분리, 안내 페이지</h2>
+      <h2><span class="ver">출시 예정</span> 개인 숙제표 분리와 저장 보완, 안내 페이지</h2>
     </div>
-    <p class="summary">거래소 시세와 보석 경매장, 계산기 등 도구 기능을 로그인 없이 이용할 수 있도록 개방하고, 개인 숙제표 저장과 대표 캐릭터 설정을 길드 가입 승인과 분리하는 공개 전환을 준비 중입니다. 숙제 저장 안정성과 원정대 조회 누락 시 저장된 숙제 기록 보존을 보완하고, 버전별 변경사항을 확인할 수 있는 정적 안내 페이지를 함께 제공합니다. 공개 도구와 숙제표 등 서비스 기능은 현재 운영 중인 홈페이지에는 아직 반영되지 않았으며 기존 정책대로 이용합니다.</p>
+    <p class="summary">개인 숙제표 저장과 대표 캐릭터 설정을 길드 가입 승인과 분리하는 개편을 준비 중입니다. 숙제 저장 안정성과 원정대 조회 누락 시 저장된 숙제 기록 보존을 보완하고, 버전별 변경사항을 확인할 수 있는 정적 안내 페이지를 함께 제공합니다. 시장·도구와 홈 주요 카드의 비로그인 공개는 별도 업데이트(<a href="#public-tools">공개 도구 개방</a>)로 먼저 반영되었으며, 개인 숙제표 분리 등 나머지 항목은 현재 운영 중인 홈페이지에 아직 반영되지 않아 기존 정책대로 이용합니다.</p>
 
     <h3>공개 서비스 기능 준비</h3>
     <ul>
-      <li><b>도구 비회원 공개 전환</b>: 기존 캐릭터 검색에 이어 거래소 시세, 보석 경매장, 분배금 계산기, 장비 강화(재련 최저 비용) 계산기, 공식 공지 및 이벤트 조회를 별도 로그인이나 가입 신청 없이 누구나 바로 이용할 수 있도록 개방합니다.</li>
       <li><b>소유 인증 개인 숙제표 및 대표 캐릭터 분리</b>: 소셜 로그인 후 STOVE 또는 디스코드 캐릭터 소유 인증을 완료하면, 길드 가입 신청이나 운영진 승인을 거치지 않고도 개인 숙제표 저장 관리와 대표 캐릭터 설정을 이용할 수 있습니다.</li>
       <li><b>길드 전용 권한 유지</b>: 포근해 길드 일정표 및 출석 관리는 기존 정책을 그대로 유지하여 길드 가입 신청 및 운영진 승인을 받은 길드원에게만 제공됩니다.</li>
       <li><b>숙제 저장 보호</b>: 지난 기간의 요청과 같은 요청의 재전송을 구분하고, 다른 화면에서 먼저 수정된 숙제표를 오래된 요청이 덮지 않도록 보완합니다. 계정이 바뀌면 이전 계정의 대기 요청을 다시 보내지 않으며 저장 요청 수에 한도를 둡니다.</li>
@@ -54,7 +53,7 @@
     <ul>
       <li><b>GitHub 정적 안내 페이지</b>: 버전별 변경사항과 가이드를 웹에서 바로 볼 수 있는 정적 안내 페이지를 제공합니다. 로그인, 숙제표 저장, 길드 일정 등 실제 서버 기능은 기존 운영 서비스로 연결됩니다.</li>
       <li><b>UI 모음 갤러리 개설</b>: 이전 운영 서비스의 디자인과 현재 공개 정적 홈, 그리고 준비 중인 미출시 서비스 화면을 한곳에 모아 페이지·기기·테마별로 비교해 볼 수 있는 갤러리(<a href="../ui/">/ui/</a>)를 추가했습니다.</li>
-      <li><b>운영 홈페이지 미반영 안내</b>: 버전별 변경사항을 볼 수 있는 GitHub 안내 페이지는 지금 이용하실 수 있으며, 공개 도구와 숙제표 등 서비스 기능은 아직 운영 홈페이지에 반영되지 않았습니다. 반영 전까지 운영 홈페이지는 기존대로 소셜 로그인·소유 인증·가입 신청과 운영진 승인이 필요합니다. 이용약관 시행일 및 게시일은 확정되지 않았습니다.</li>
+      <li><b>운영 홈페이지 미반영 안내</b>: 버전별 변경사항을 볼 수 있는 GitHub 안내 페이지는 지금 이용하실 수 있으며, 시장·도구와 홈 주요 카드의 비로그인 공개는 운영 홈페이지에 먼저 반영되었습니다. 반면 개인 숙제표 및 대표 캐릭터의 길드 승인 분리와 숙제 저장 보완은 아직 운영 홈페이지에 반영되지 않았으며, 반영 전까지 숙제표·길드 일정·대표 캐릭터 기능은 기존대로 소셜 로그인·소유 인증·가입 신청과 운영진 승인이 필요합니다. 공개 도구 개방에 따른 이용약관·개인정보처리방침 개정은 2026년 11월 23일에 시행되며, 개인 숙제표 분리 관련 약관·방침 개정의 시행일은 추후 반영 시점에 맞춰 별도로 안내합니다.</li>
     </ul>
   </article>
 
@@ -65,6 +64,7 @@
 
   <section class="board" aria-label="전체 업데이트 목록">
     <div class="board-head">전체 업데이트</div>
+    <a class="row" href="public-tools.html"><span class="badge">홈페이지</span><span class="title">시장·도구와 홈 주요 카드 비로그인 공개</span></a>
     <a class="row" href="gem-price.html"><span class="badge">기능</span><span class="title">아크 그리드 젬 최저가 시세판(/젬값) 추가 및 ㅈㄱ 초성 연결 해제</span></a>
     <a class="row" href="roster-gold.html"><span class="badge">기능</span><span class="title">원정대·부캐 조회(/원정대 · /부캐) 주간 골드 획득 추정 요약</span></a>
     <a class="row" href="web-ui-renewal.html"><span class="badge">홈페이지</span><span class="title">홈 화면과 주요 메뉴 화면 구성 정돈</span></a>
@@ -73,7 +73,7 @@
     <a class="row" href="gold-stock.html"><span class="badge">기능</span><span class="title">골드 시세 실시간 현재가와 전일 종가 대비 등락폭·등락률 표시</span></a>
     <a class="row" href="ui-apps.html"><span class="badge">UI 갤러리</span><span class="title">데스크톱 도우미 화면 추가와 앱별 UI 갤러리 개편</span></a>
     <a class="row" href="site-home-ranking.html"><span class="badge">홈페이지</span><span class="title">홈 화면 복원과 랭킹 스냅샷 · 젬 도우미 안내</span></a>
-    <a class="row current" href="upcoming.html"><span class="badge">출시 예정</span><span class="title">공개 도구와 숙제표 분리, 안내 페이지</span></a>
+    <a class="row current" href="upcoming.html"><span class="badge">출시 예정</span><span class="title">개인 숙제표 분리와 저장 보완, 안내 페이지</span></a>
     <a class="row" href="bot-upcoming.html"><span class="badge">출시 예정</span><span class="title">봇 기능 개선 및 시세·효율 조회 보완</span></a>
     <a class="row" href="v1.4.html"><span class="badge">v1.4</span><span class="title">장비 강화 탭과 회원 기능 보완</span></a>
     <a class="row" href="v1.3.html"><span class="badge">v1.3</span><span class="title">홈페이지 리뉴얼과 채팅 기능 확장</span></a>

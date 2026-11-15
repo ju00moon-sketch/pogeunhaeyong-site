@@ -15,6 +15,11 @@
           "target": "public-static",
           "base": "e054e1cf3c5b7eed22faeb0af3c634a3c3590025",
           "manifestSha256": "19d19b0721f8e2ae5cdbf5bf92c569fb8c404927bd8116b43512c69254208511"
+        },
+        {
+          "target": "operating",
+          "base": "f76b48d6d70a18ad8e7f7ebdc98c2965d1c58b19",
+          "manifestSha256": "3d46dd0d6847d77ff53c77bf375739524bf28f6b9c78ec923219bba69177e5f0"
         }
       ]
     },
@@ -84,6 +89,60 @@
         "target": "operating",
         "base": "950eab0411931061d76d9e49cf826b828a1d9c24",
         "captureManifestSha256": "049bd67478b5397f0774d76777cff1b1b67354dcac214014a7291207c04551da"
+      }
+    },
+    {
+      "id": "renewed-home-visitor",
+      "version": "latest",
+      "group": "home",
+      "page": "index.html#intro",
+      "live": "https://pogeunhaeyong.duckdns.org/index.html#intro",
+      "fixture": true,
+      "candidate": false,
+      "twin": "home-visitor",
+      "app": "web",
+      "shots": {
+        "pc": {
+          "dark": {
+            "src": "shots/renewed-home-visitor/pc-dark.webp",
+            "thumb": "shots/renewed-home-visitor/pc-dark-thumb.webp",
+            "width": 1280,
+            "height": 1684,
+            "thumbWidth": 384,
+            "thumbHeight": 270
+          },
+          "light": {
+            "src": "shots/renewed-home-visitor/pc-light.webp",
+            "thumb": "shots/renewed-home-visitor/pc-light-thumb.webp",
+            "width": 1280,
+            "height": 1684,
+            "thumbWidth": 384,
+            "thumbHeight": 270
+          }
+        },
+        "mobile": {
+          "dark": {
+            "src": "shots/renewed-home-visitor/mobile-dark.webp",
+            "thumb": "shots/renewed-home-visitor/mobile-dark-thumb.webp",
+            "width": 390,
+            "height": 3587,
+            "thumbWidth": 195,
+            "thumbHeight": 422
+          },
+          "light": {
+            "src": "shots/renewed-home-visitor/mobile-light.webp",
+            "thumb": "shots/renewed-home-visitor/mobile-light-thumb.webp",
+            "width": 390,
+            "height": 3587,
+            "thumbWidth": 195,
+            "thumbHeight": 422
+          }
+        }
+      },
+      "source": {
+        "target": "operating",
+        "base": "f76b48d6d70a18ad8e7f7ebdc98c2965d1c58b19",
+        "captureManifestSha256": "3d46dd0d6847d77ff53c77bf375739524bf28f6b9c78ec923219bba69177e5f0"
       }
     },
     {
@@ -372,7 +431,7 @@
             "src": "shots/renewed-tools-market/pc-dark.webp",
             "thumb": "shots/renewed-tools-market/pc-dark-thumb.webp",
             "width": 1280,
-            "height": 1205,
+            "height": 1204,
             "thumbWidth": 384,
             "thumbHeight": 270
           },
@@ -380,7 +439,7 @@
             "src": "shots/renewed-tools-market/pc-light.webp",
             "thumb": "shots/renewed-tools-market/pc-light-thumb.webp",
             "width": 1280,
-            "height": 1205,
+            "height": 1204,
             "thumbWidth": 384,
             "thumbHeight": 270
           }
@@ -390,7 +449,7 @@
             "src": "shots/renewed-tools-market/mobile-dark.webp",
             "thumb": "shots/renewed-tools-market/mobile-dark-thumb.webp",
             "width": 390,
-            "height": 2792,
+            "height": 2791,
             "thumbWidth": 195,
             "thumbHeight": 422
           },
@@ -398,7 +457,7 @@
             "src": "shots/renewed-tools-market/mobile-light.webp",
             "thumb": "shots/renewed-tools-market/mobile-light-thumb.webp",
             "width": 390,
-            "height": 2792,
+            "height": 2791,
             "thumbWidth": 195,
             "thumbHeight": 422
           }
@@ -406,8 +465,8 @@
       },
       "source": {
         "target": "operating",
-        "base": "950eab0411931061d76d9e49cf826b828a1d9c24",
-        "captureManifestSha256": "049bd67478b5397f0774d76777cff1b1b67354dcac214014a7291207c04551da"
+        "base": "f76b48d6d70a18ad8e7f7ebdc98c2965d1c58b19",
+        "captureManifestSha256": "3d46dd0d6847d77ff53c77bf375739524bf28f6b9c78ec923219bba69177e5f0"
       }
     },
     {
@@ -444,7 +503,7 @@
             "src": "shots/renewed-tools-bid/mobile-dark.webp",
             "thumb": "shots/renewed-tools-bid/mobile-dark-thumb.webp",
             "width": 390,
-            "height": 1037,
+            "height": 1036,
             "thumbWidth": 195,
             "thumbHeight": 422
           },
@@ -452,7 +511,7 @@
             "src": "shots/renewed-tools-bid/mobile-light.webp",
             "thumb": "shots/renewed-tools-bid/mobile-light-thumb.webp",
             "width": 390,
-            "height": 1037,
+            "height": 1036,
             "thumbWidth": 195,
             "thumbHeight": 422
           }
@@ -460,8 +519,8 @@
       },
       "source": {
         "target": "operating",
-        "base": "950eab0411931061d76d9e49cf826b828a1d9c24",
-        "captureManifestSha256": "049bd67478b5397f0774d76777cff1b1b67354dcac214014a7291207c04551da"
+        "base": "f76b48d6d70a18ad8e7f7ebdc98c2965d1c58b19",
+        "captureManifestSha256": "3d46dd0d6847d77ff53c77bf375739524bf28f6b9c78ec923219bba69177e5f0"
       }
     },
     {
@@ -480,7 +539,7 @@
             "src": "shots/renewed-tools-honing/pc-dark.webp",
             "thumb": "shots/renewed-tools-honing/pc-dark-thumb.webp",
             "width": 1280,
-            "height": 1663,
+            "height": 1662,
             "thumbWidth": 384,
             "thumbHeight": 270
           },
@@ -488,7 +547,7 @@
             "src": "shots/renewed-tools-honing/pc-light.webp",
             "thumb": "shots/renewed-tools-honing/pc-light-thumb.webp",
             "width": 1280,
-            "height": 1663,
+            "height": 1662,
             "thumbWidth": 384,
             "thumbHeight": 270
           }
@@ -514,8 +573,8 @@
       },
       "source": {
         "target": "operating",
-        "base": "950eab0411931061d76d9e49cf826b828a1d9c24",
-        "captureManifestSha256": "049bd67478b5397f0774d76777cff1b1b67354dcac214014a7291207c04551da"
+        "base": "f76b48d6d70a18ad8e7f7ebdc98c2965d1c58b19",
+        "captureManifestSha256": "3d46dd0d6847d77ff53c77bf375739524bf28f6b9c78ec923219bba69177e5f0"
       }
     },
     {
