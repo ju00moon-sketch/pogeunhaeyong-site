@@ -1351,7 +1351,8 @@
       if (thorn.effect && thorn.calculation) {
         notice.appendChild(element('p', '', `치적은 ${percent(thorn.effect.cap)}까지만 적용돼요.`));
         notice.appendChild(element('p', '', `진화형 피해 +${percent(thorn.calculation.evolutionDamage)}${thorn.calculation.capped ? ' · 상한 도달' : ''}`));
-        notice.appendChild(element('p', 'spec-item-meta', `기본 ${percent(thorn.effect.base)} + 초과 치적 ${percent(thorn.calculation.excess)} × ${numeric(thorn.effect.rate)}% = ${percent(thorn.calculation.converted)} · 노드 상한 ${percent(thorn.effect.max)}`));
+        const limit = Number.isFinite(thorn.effect.max) ? ` · 노드 상한 ${percent(thorn.effect.max)}` : '';
+        notice.appendChild(element('p', 'spec-item-meta', `기본 ${percent(thorn.effect.base)} + 초과 치적 ${percent(thorn.calculation.excess)} × ${numeric(thorn.effect.rate)}% = ${percent(thorn.calculation.converted)}${limit}`));
       } else notice.appendChild(element('p', '', '노드 효과를 확인할 수 없어 진화형 피해 계산을 생략했어요.'));
       context.appendChild(notice);
     }

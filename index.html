@@ -48,6 +48,7 @@
       <section class="realm-panel dashboard-market"><div class="realm-panel-head"><h2>주요 재련 재료</h2><a href="tools.html">더보기</a></div><div id="home-market" aria-live="polite" class="dashboard-market-grid"></div><p id="home-market-time" class="dashboard-source"></p></section>
       <section class="realm-panel dashboard-notices"><div class="realm-panel-head"><h2>로스트아크 공지</h2><a href="https://lostark.game.onstove.com/News/Notice/List" target="_blank" rel="noopener noreferrer">더보기 ↗</a></div><div id="home-notices" aria-live="polite"></div></section>
       <section class="realm-panel dashboard-updates"><div class="realm-panel-head"><h2>포근해용 업데이트</h2><button type="button" data-tab="updates">더보기</button></div><div class="dashboard-release-list">
+        <a href="updates/patch-1118.html"><span class="dashboard-release-version">기능</span><div><b>코어 효과 설명 갱신 및 /치적 다중 치명타·뭉툭한 가시 반영</b><p>코어 5종 문구 갱신 · 뭉툭한 가시 새 수치 계산 · 100% 초과 다중 치명타 확률(낙원 제외) 안내</p></div></a>
         <a href="updates/equipment-transfer.html"><span class="dashboard-release-version">기능</span><div><b>2부 장비 이관 예상 조회(/이관) 추가</b><p>16부위 아이템 레벨 · 장신구 주문서 · 각인 슬롯 · 팔찌 인장 주문서 추정 등급 조회</p></div></a>
         <a href="updates/public-tools.html"><span class="dashboard-release-version">홈페이지</span><div><b>시장·도구와 홈 주요 카드 비로그인 공개</b><p>거래소·보석 시세, 분배금·장비 강화 계산기, 홈 소식·일정·시세 카드와 브라우저 저장 목록 비로그인 개방</p></div></a>
         <a href="updates/gem-price.html"><span class="dashboard-release-version">기능</span><div><b>아크 그리드 젬 최저가 시세판(/젬값) 추가</b><p>질서·혼돈의 젬 희귀·영웅 낱개 최저가와 전일 평균 거래가 대비 표시 · 초성 ㅈㄱ 연결 해제</p></div></a>
@@ -84,7 +85,7 @@
         <div class="cmd-row"><span class="cmd"><code>/캐릭터 닉네임</code><em>ㅋㄹㅌ</em></span><span class="desc">서버 · 직업 · 아이템 레벨 등 기본 정보</span></div>
         <div class="cmd-row"><span class="cmd"><code>/군장 닉네임</code><em>ㄱㅈ</em></span><span class="desc">장비 · 각인 · 보석 · 카드 한눈에</span></div>
         <div class="cmd-row"><span class="cmd"><code>/전투력 닉네임</code></span><span class="desc">전투력 · 전투 특성 · 공격력/생명력 · 카톡 전체 보기에서 부캐 전투력</span></div>
-        <div class="cmd-row"><span class="cmd"><code>/치적 닉네임</code><em>ㅊㅈ</em></span><span class="desc">치명타 적중률 출처별 합산: 스탯 · 악세 · 팔찌 · 각인 · 상시 아크패시브 노드 (백어택은 기습의 대가 착용 시) · 조건부 노드·아이덴티티·치적 시너지는 추가 확률로 · 출처별 세부를 묶어 표시하고 뭉툭한 가시 채용 시 진화형 피해와 치적 상한 안내</span></div>
+        <div class="cmd-row"><span class="cmd"><code>/치적 닉네임</code><em>ㅊㅈ</em></span><span class="desc">치명타 적중률 출처별 합산: 스탯 · 악세 · 팔찌 · 각인 · 상시 아크패시브 노드 (백어택은 기습의 대가 착용 시) · 조건부 노드·아이덴티티·치적 시너지는 추가 확률로 분리 · 뭉툭한 가시 미채용 시 표시 총합 100% 초과분을 다중 치명타 확률로 안내(200% 이상은 추가 피해 확정 횟수와 다음 1회분 확률 표시, 낙원 제외, 추가 타격·다른 치명타 피해 곱연산 미계산) · 뭉툭한 가시 채용 시 현재 툴팁 기준 진화형 피해(무상한 새 수치 포함)와 치적 제한 안내</span></div>
         <div class="cmd-row"><span class="cmd"><code>/로펙 닉네임</code><em>ㄹㅍ</em></span><span class="desc">로펙 환산 점수 · 전체/직업 순위 · 레벨 중앙값 대비 · 보유카드 · 팔찌/젬 효율</span></div>
         <div class="cmd-row"><span class="cmd"><code>/포펙 닉네임</code><em>ㅍㅍ</em></span><span class="desc">포근해용 환산 점수(최고 기록) · 티어 문양 · 상위 % 기준 · 다음 티어 · 팔찌/젬 효율 · 공식 전투력 · 티어 기준표</span></div>
         <div class="cmd-row"><span class="cmd"><code>/젬효율 닉네임</code><em>ㅈㅎㅇ</em></span><span class="desc">아크 그리드 젬 효율: 옵션/포인트 구성과 옵션별 실효율, 젬 뽑기 기댓값(개발 버전)</span></div>
@@ -344,6 +345,11 @@
     <p class="lead">카드를 누르면 그 버전의 자세한 노트로 넘어갑니다. <a href="updates.html">전체 노트 보기 →</a> · <a href="ui/">앱별 UI 갤러리 둘러보기 →</a></p>
 
     <div class="releases">
+      <a class="release" href="updates/patch-1118.html">
+        <div class="head"><span class="ver">기능</span></div>
+        <p class="summary"><code>/코어</code>의 아크 그리드 코어 효과 설명 5종을 갱신하고, <code>/치적</code>이 뭉툭한 가시의 새 수치를 상한 제한 없이 계산하도록 개선했습니다. 뭉툭한 가시 미채용 시 표시 총합 100% 초과분을 다중 치명타 확률(200% 이상은 추가 피해 확정 횟수와 다음 1회분 확률, 낙원 제외)로 함께 안내합니다.</p>
+        <div class="chips"><span>/코어 5종 설명 갱신</span><span>/치적 뭉툭한 가시 새 수치</span><span>100% 초과 다중 치명타</span><span>낙원 제외 명시</span></div>
+      </a>
       <a class="release" href="updates/equipment-transfer.html">
         <div class="head"><span class="ver">기능</span></div>
         <p class="summary">현재 착용 장비를 기준으로 2부 「신들의 전쟁」 장비 이관 예상 결과를 미리 확인하는 <code>/이관</code>(채팅 <code>.이관</code>) 명령을 추가했습니다. 평균·16부위 아이템 레벨, 장신구 마력 주입 주문서, 어빌리티 스톤 각인 슬롯, 팔찌 인장 주문서 예상 등급과 계산 근거를 함께 안내하며, 공식 점수표가 아직 공개되지 않은 팔찌 등급과 평균 아이템 레벨은 참고용 추정치로 제공합니다.</p>
