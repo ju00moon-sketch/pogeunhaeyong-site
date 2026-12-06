@@ -9,6 +9,24 @@
   const fromInput = document.getElementById('honing-from');
   const toInput = document.getElementById('honing-to');
   let controller = null;
+  // 2부(renewal.js가 브라우저 시계로 판정)에는 이 계산기의 재련 단계·재료표를 쓸 수 없다. 입력과 1부 설명을 숨기고 안내만 둔다.
+  // 입력·결과 안에 있던 키보드 포커스는 종료 안내로 옮긴다. 기기 시계가 되돌아가 다시 1부가 되면 입력을 되살린다.
+  const captions = () => document.querySelectorAll('#honing-calculator .market-caption');
+  function closeHoning() {
+    const active = document.activeElement, focused = Boolean(active) && (form.contains(active) || result.contains(active));
+    controller?.abort();
+    form.hidden = true;
+    result.hidden = true;
+    result.replaceChildren();
+    captions().forEach(note => { note.hidden = true; });
+    status.textContent = window.pogeunStaticText?.('tools.honingClosed') ?? '';
+    if (focused) { status.tabIndex = -1; status.focus({ preventScroll: true }); }
+  }
+  document.addEventListener('site:game-phase', event => {
+    if (event.detail.part === 2) closeHoning();
+    else if (form.hidden) { form.hidden = false; captions().forEach(note => { note.hidden = false; }); status.textContent = ''; }
+  });
+  if (window.pogeunGamePhase?.part === 2) closeHoning();
 
   const node = (tag, className, text) => {
     const element = document.createElement(tag);

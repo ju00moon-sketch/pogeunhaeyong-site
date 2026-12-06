@@ -26,9 +26,9 @@
       <h1 id="tools-title">시장·도구</h1>
       <nav class="tools-nav" aria-label="시장 도구">
         <button type="button" data-market-kind="market" aria-pressed="true">거래소 시세</button>
-        <button type="button" data-market-kind="gems" aria-pressed="false">보석 경매장</button>
+        <button type="button" data-market-kind="gems" aria-pressed="false" data-part1-only>보석 경매장</button>
         <a href="#bid-calculator" data-tools-tab="bid">분배금 계산기</a>
-        <a href="#honing" data-tools-tab="honing">장비 강화</a>
+        <a href="#honing" data-tools-tab="honing" data-part1-only>장비 강화</a>
         <a href="gem-helper.html">젬 가공 도우미</a>
       </nav>
     </section>
@@ -102,7 +102,7 @@
           <dl><div><dt>현재 최저가</dt><dd>지금 등록된 아이템의 최저 판매가</dd></div><div><dt>전일 평균가</dt><dd>어제 거래된 아이템의 평균 가격</dd></div><div><dt>변동률</dt><dd>전일 평균가 대비 현재 최저가의 차이</dd></div></dl>
           <p class="market-caption">가격은 조회 시점 기준이며 최대 5분 간격으로 갱신됩니다. 실제 거래 전 게임에서 확인해 주세요.</p>
         </section>
-        <a class="market-command-link" href="index.html#commands"><span>채팅에서도 간편하게</span><strong>.경매장 10겁</strong><span>봇 명령어 안내</span></a>
+        <a class="market-command-link" href="index.html#commands" data-part1-only><span>채팅에서도 간편하게</span><strong>.경매장 10겁</strong><span>봇 명령어 안내</span></a>
       </aside>
     </div>
     <noscript><p class="market-status">시세를 검색하려면 브라우저에서 JavaScript를 사용할 수 있어야 합니다.</p></noscript>

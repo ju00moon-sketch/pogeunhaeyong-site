@@ -30,6 +30,9 @@
   } catch { favoritesPersistent = false; } }
   const state = { kind: 'market', query: '', category: 50010, page: 1, view: 'cards', result: null,
     request: 0, controller: null, historyRequest: 0, historyController: null, historyTrigger: null, bidRequest: 0, bidController: null };
+  // 2부(renewal.js가 브라우저 시계로 판정)에는 보석 경매장이 없다. 탭은 renewal.js가 숨기고(data-part1-only), 주소·관심 아이템으로
+  // 들어온 보석 검색은 요청 없이 거래소 시세 화면으로 돌린 뒤 왜 보석 결과가 없는지 상태 줄에 남긴다.
+  const part2 = () => window.pogeunGamePhase?.part === 2;
   const errorMessage = error => error.status === 429 ? '조회가 잠시 몰렸습니다. 1분 뒤 다시 검색해 주세요.'
     : error.status === 400 ? (state.kind === 'gems' ? '보석 종류와 레벨을 함께 적어 주세요. 예: 10겁, 9작' : '아이템 이름과 검색 조건을 확인해 주세요.')
       : error.status === 404 ? '해당 아이템의 정보를 찾지 못했습니다.' : '시세를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';
@@ -144,7 +147,21 @@
       container.append(card);
     }
   }
+  // 지워지는 결과·쪽 번호 안에 있던 키보드 포커스는 종료 안내로 옮긴다(다른 곳의 포커스는 그대로 둔다).
+  function showAuctionClosed() {
+    const active = document.activeElement, focused = Boolean(active) && ($('#market-results').contains(active) || $('#market-pagination').contains(active));
+    state.request++; state.controller?.abort();
+    setKind('market'); $('#market-query').value = '';
+    state.result = null; $('#market-results').replaceChildren(); $('#market-results').removeAttribute('aria-busy'); $('#market-pagination').hidden = true;
+    $('#market-result-count').textContent = ''; $('#market-updated').textContent = '';
+    $('#market-status').textContent = window.pogeunStaticText?.('tools.gemsClosed') ?? '';
+    // 진행 중이던 검색이 잠근 단추는 되살린다. 정적 사본은 setKind가 서버 조작을 다시 잠근 그대로 둔다.
+    if (!staticHost) { $('#market-refresh').disabled = false; $('#market-search-form button[type=submit]').disabled = false; }
+    if (focused) { $('#market-status').tabIndex = -1; $('#market-status').focus({ preventScroll: true }); }
+    syncStaticLink();
+  }
   async function searchItems(page = 1) {
+    if (state.kind === 'gems' && part2()) { showAuctionClosed(); return; }
     if (staticHost) return;
     const serial = ++state.request;
     state.controller?.abort(); state.controller = new AbortController();
@@ -307,21 +324,40 @@
     $('#market-category').value = data.categories.some(category => String(category.code) === selected) ? selected : '50010';
   }).catch(() => { /* Item-name search remains available without the optional category list. */ });
   }
+  // 2부에는 운영 서비스에도 보석 경매장·장비 강화가 없으므로 그 화면 주소로 보내지 않는다(시장·도구 첫 화면으로 보낸다).
   function syncStaticLink() {
-    if (staticLink) staticLink.href = `${window.pogeunStaticHost.serviceOrigin}/tools.html${TOOL_HASHES[view] ?? (state.kind === 'gems' ? '?kind=gems' : '')}`;
+    if (!staticLink) return;
+    const closed = part2();
+    const tail = view === 'market' ? (state.kind === 'gems' && !closed ? '?kind=gems' : '') : view === 'honing' && closed ? '' : TOOL_HASHES[view];
+    staticLink.href = `${window.pogeunStaticHost.serviceOrigin}/tools.html${tail}`;
   }
   // 검색·빠른 검색·정렬·보기·새로고침과 두 계산기는 모두 서버 응답을 다룬다. 탭과 링크만 이 사본에서 동작한다.
   function lockStaticControls() {
     for (const control of all('#market-search-form :is(input, select, button), #market-shortcuts button, .market-result-tools :is(select, button), #bid-form :is(input, select, button), #honing-form :is(input, select, button)')) control.disabled = true;
   }
-  function staticTools() {
-    lockStaticControls();
-    const notice = window.pogeunStaticNotice?.({ area: 'tools', href: `${window.pogeunStaticHost.serviceOrigin}/tools.html` });
+  // 정적 안내 카드. 열어 둔 화면에서 전환 시각이 지나면 2부 본문으로 다시 만들고, 카드 안에 있던 포커스는 새 링크로 옮긴다.
+  let staticNotice = null;
+  function placeStaticNotice() {
+    const notice = window.pogeunStaticNotice?.({ area: 'tools', body: part2() ? 'tools.bodyPart2' : 'tools.body', href: `${window.pogeunStaticHost.serviceOrigin}/tools.html` });
     if (!notice) return;
-    $('.tools-hero').after(notice);
+    const focused = Boolean(staticNotice?.contains(document.activeElement));
+    if (staticNotice) staticNotice.replaceWith(notice); else $('.tools-hero').after(notice);
+    staticNotice = notice;
     staticLink = notice.querySelector('a');
     syncStaticLink();
+    if (focused) staticLink.focus({ preventScroll: true });
   }
+  function staticTools() {
+    lockStaticControls();
+    placeStaticNotice();
+  }
+  // 열어 둔 화면에서 전환 시각이 지나면(또는 기기 시계가 되돌아가면) 보석 검색을 닫고 안내와 운영 서비스 링크를 맞춘다.
+  // 1부로 돌아오면 상태 줄은 보석 검색 종료 안내일 때만 지운다(다른 안내는 그대로 둔다).
+  document.addEventListener('site:game-phase', event => {
+    if (event.detail.part === 2 && state.kind === 'gems') showAuctionClosed();
+    if (event.detail.part === 1 && $('#market-status').textContent === window.pogeunStaticText?.('tools.gemsClosed')) $('#market-status').textContent = '';
+    if (staticNotice) placeStaticNotice();
+  });
   start();
   if (staticHost) staticTools();
   addEventListener('pagehide', () => { state.request++; state.historyRequest++; state.bidRequest++; state.controller?.abort(); state.historyController?.abort(); state.bidController?.abort(); optionsController?.abort(); });

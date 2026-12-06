@@ -14,12 +14,14 @@
     if (!reportedCopy.has(key)) { reportedCopy.add(key); console.error(`static copy missing: ${key}`); }
     return '';
   };
+  // 안내 카드 밖에서 쓰는 정적 문구(도구 화면의 2부 종료 안내)도 같은 길로 읽어 빠진 키를 한곳에서 알린다.
+  window.pogeunStaticText = staticText;
   // 서버가 필요한 화면(계정·캐릭터·도구)의 정착 안내: 표시·제목·설명과 운영 서비스 링크. 링크는 사용자가 눌러야만 이동한다.
-  window.pogeunStaticNotice = ({ area, action = `${area}.action`, href, values }) => {
+  window.pogeunStaticNotice = ({ area, action = `${area}.action`, body: bodyKey = `${area}.body`, href, values }) => {
     const card = document.createElement('section'); card.className = 'site-access-gate static-boundary'; card.setAttribute('role', 'status');
     const badge = document.createElement('p'); badge.className = 'site-access-stage'; badge.textContent = staticText('stage');
     const title = document.createElement('h2'); title.textContent = staticText(`${area}.title`);
-    const body = document.createElement('p'); body.textContent = staticText(`${area}.body`);
+    const body = document.createElement('p'); body.textContent = staticText(bodyKey);
     const actions = document.createElement('div'); actions.className = 'site-access-actions';
     const link = document.createElement('a'); link.className = 'realm-action primary'; link.href = href; link.textContent = staticText(action, values);
     actions.append(link);
@@ -115,6 +117,45 @@
     return detail;
   };
   renderAccess(window.pogeunSiteAccess, true);
+  // 2부 전환 상태(공개 정적 사본). Pages에는 서버가 없어 운영 홈페이지의 전환 상태 읽기(/api/market/game-phase)를 쓸 수 없으므로
+  // 이 브라우저의 시계로 판정한다. 판정은 이곳 한 군데이고, 전환 시각이 바뀌면 아래 상수 하나만 고쳐 다시 올린다(운영 기본값과 같은
+  // 2부 정기 점검 시작 시각). 기기 시계가 틀리면 그만큼 일찍 또는 늦게 바뀐다. 화면은 운영과 같은 window.pogeunGamePhase와
+  // site:game-phase 이벤트로 받는다.
+  const PART2_START_AT = '2026-12-22T21:00:00Z';
+  const part2Start = Date.parse(PART2_START_AT);
+  if (!Number.isFinite(part2Start)) console.error(`PART2_START_AT is not a date: ${PART2_START_AT}`);
+  const phaseNow = () => Object.freeze({ part: Date.now() >= part2Start ? 2 : 1, known: true, part2StartAt: PART2_START_AT });
+  let gamePhase = window.pogeunGamePhase = phaseNow();
+  // 2부에 없어지는 기능의 입구(data-part1-only)는 2부에 숨기고, 시계가 다시 1부를 가리키면 되살린다.
+  // 숨는 입구 안에 키보드 포커스가 있었으면 남은 입구 중 문서 순서로 가장 가까운 곳(앞쪽 먼저)으로 옮긴다. 다른 곳의 포커스는 그대로 둔다.
+  const focusable = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  function showPart1Entries(part) {
+    const entries = [...document.querySelectorAll('[data-part1-only]')], hide = part === 2, active = document.activeElement;
+    const holder = hide && active ? entries.find(entry => entry.contains(active)) : null;
+    entries.forEach(entry => { entry.hidden = hide; });
+    if (!holder) return;
+    const left = [...document.querySelectorAll(focusable)].filter(element => element.getClientRects().length);
+    const next = left.findIndex(element => holder.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING);
+    (next < 0 ? left.at(-1) : left[next - 1] ?? left[next])?.focus({ preventScroll: true });
+  }
+  document.addEventListener('site:game-phase', event => showPart1Entries(event.detail.part));
+  // 입구가 있는 화면만 판정을 이어 간다. 열어 둔 화면은 전환 시각에 다시 판정하고, 잠자기 등으로 타이머가 늦을 수 있어
+  // 화면이 다시 보일 때도 판정한다(시계를 되돌린 기기는 이때 1부로 돌아간다).
+  if (document.querySelector('[data-part1-only]')) {
+    if (gamePhase.part === 2) showPart1Entries(2);
+    let phaseTimer = 0;
+    const checkPhase = () => {
+      clearTimeout(phaseTimer);
+      const next = phaseNow();
+      if (next.part !== gamePhase.part) {
+        gamePhase = window.pogeunGamePhase = next;
+        document.dispatchEvent(new CustomEvent('site:game-phase', { detail: gamePhase }));
+      }
+      if (gamePhase.part === 1 && Number.isFinite(part2Start)) phaseTimer = setTimeout(checkPhase, Math.min(part2Start - Date.now(), 2147483647));
+    };
+    checkPhase();
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkPhase(); });
+  }
   const root = document.querySelector('[data-site-header]');
   if (!root) return;
   const path = name => new URL(name, base).href;
