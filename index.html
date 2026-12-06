@@ -48,6 +48,7 @@
       <section class="realm-panel dashboard-market"><div class="realm-panel-head"><h2>주요 재련 재료</h2><a href="tools.html">더보기</a></div><div id="home-market" aria-live="polite" class="dashboard-market-grid"></div><p id="home-market-time" class="dashboard-source"></p></section>
       <section class="realm-panel dashboard-notices"><div class="realm-panel-head"><h2>로스트아크 공지</h2><a href="https://lostark.game.onstove.com/News/Notice/List" target="_blank" rel="noopener noreferrer">더보기 ↗</a></div><div id="home-notices" aria-live="polite"></div></section>
       <section class="realm-panel dashboard-updates"><div class="realm-panel-head"><h2>포근해용 업데이트</h2><button type="button" data-tab="updates">더보기</button></div><div class="dashboard-release-list">
+        <a href="updates/part2-prep-3.html"><span class="dashboard-release-version">기능</span><div><b>2부 전환 뒤 스펙·가치 계산 중지 및 1부 기록 조회 대비</b><p>1부 기준 점수·효율·스펙업·환산 가치 계산 중지 · 저장된 1부 기록 분리 표시 · /랭킹·/체급 1부 기준 유지</p></div></a>
         <a href="updates/part2-prep-2.html"><span class="dashboard-release-version">기능</span><div><b>2부 레이드·골드·숙제 구조 및 보석 이름 입력 대비</b><p>상위 6캐릭·7번째 귀속 골드 분리 · 미공개 금액 대기 · 숙제표 항목 정리 · 광휘·성휘 입력 대비</p></div></a>
         <a href="updates/part2-prep-1.html"><span class="dashboard-release-version">기능</span><div><b>2부 「신들의 전쟁」 전환 대비 안내 및 표시 보완</b><p>전환 시점 자동 안내 · 경매장·재련 종료 화면 정리 · 16부위·기량·부분합 표시 대비</p></div></a>
         <a href="updates/patch-1118.html"><span class="dashboard-release-version">기능</span><div><b>코어 효과 설명 갱신 및 /치적 다중 치명타·뭉툭한 가시 반영</b><p>코어 5종 문구 갱신 · 뭉툭한 가시 새 수치 계산 · 100% 초과 다중 치명타 확률(낙원 제외) 안내</p></div></a>
@@ -347,6 +348,11 @@
     <p class="lead">카드를 누르면 그 버전의 자세한 노트로 넘어갑니다. <a href="updates.html">전체 노트 보기 →</a> · <a href="ui/">앱별 UI 갤러리 둘러보기 →</a></p>
 
     <div class="releases">
+      <a class="release" href="updates/part2-prep-3.html">
+        <div class="head"><span class="ver">기능</span></div>
+        <p class="summary">2부 「신들의 전쟁」 전환 뒤 1부 계산식으로 2부 장비의 스펙 점수·효율·스펙업·환산 가치를 잘못 계산하지 않도록 1부 기준 계산을 중지하고, 1부에 저장된 점수·팔찌·환산 가치 기록은 <code>1부 기록</code>으로 분리해 조회하도록 대비했습니다. <code>/랭킹</code>·<code>/체급</code>은 <code>1부 기준</code> 저장 점수만 집계하며 <code>/로펙</code>은 비정상 응답을 이전 캐시로 메우지 않습니다.</p>
+        <div class="chips"><span>2부 계산 중지 대비</span><span>1부 기록 분리 조회</span><span>환산 가치 부분합 유지</span><span>/랭킹·/체급 1부 기준</span><span>/로펙 응답 보호</span></div>
+      </a>
       <a class="release" href="updates/part2-prep-2.html">
         <div class="head"><span class="ver">기능</span></div>
         <p class="summary">2부 「신들의 전쟁」 전환에 맞춰 <code>/클골</code>·<code>/주급</code>·<code>/원정대</code>와 홈페이지 숙제표가 세르카·벨가르딘·지평의 성당 중심의 골드 구조(상위 6캐릭 거래 가능 · 7번째부터 귀속 골드)와 2부 숙제 항목에 대비하도록 개편하고, 보석 입력에 <code>광휘</code>·<code>성휘</code>를 추가했습니다. 2부 금액과 귀속 세부 규칙은 아직 공개되지 않아 반영 전까지 숫자 없이 대기 안내로 표시하며, 1부 기간에는 기존 동작에 벨가르딘 매칭 모드 안내만 추가됩니다.</p>
